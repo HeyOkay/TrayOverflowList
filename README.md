@@ -2,7 +2,7 @@
 
 A Windhawk mod that displays the Windows 11 hidden tray icons as a vertical list, with icons on the left and application names on the right.
 
-**Stable version: 0.1.8.8** · [Русская инструкция](docs/README.ru.md)
+**Stable version: 0.2.0** · [Русская инструкция](docs/README.ru.md)
 
 ![Tray icons displayed as a vertical list with application names](docs/images/preview.png)
 
@@ -13,14 +13,18 @@ A Windhawk mod that displays the Windows 11 hidden tray icons as a vertical list
 - Recalculates the width when the number of icons changes, including while startup applications load after a reboot.
 - Trims long names with an ellipsis and provides vertical scrolling for long lists.
 - Hides configurable technical name endings such as `.Root`, `.App`, and `.Runner`, without changing the Windows name source.
+- Uses tooltip or automation text when Windows reports only the shared host name `Windhawk mod` or `Windows Explorer`.
+- Speeds up outside-click dismissal, including other taskbar buttons and right-clicks on the chevron, while retaining native left-click chevron timing.
 - Offers a row height setting. The right edge correction is fixed at 1 px.
 - Uses collection, template, data-context, size, and scroll events with bounded layout follow-ups; width recalculation adds no timers.
 
 ## Compatibility
 
-Tested by the user on Windows 11 26H2, build **26300.9457**, x64, with the Windows interface in English. Version 0.1.8.8 has been tested and confirmed working by the user on 2026-10-17.
+The release implementation was built, installed, and confirmed working by the user on 2026-12-08 on **Windows 11 26H2 build 26300.9974, x64, Windhawk 2.0.0-beta.1**. The checks covered left/right chevron clicks, clicks elsewhere on the taskbar, tray icon context menus, and dragging/reordering icons.
 
-This mod uses internal Windows tray interfaces. Compatibility with other builds and display languages has not been verified. It cannot be guaranteed after Windows updates.
+The precise left-chevron exclusion uses the primary x64 taskbar's actual bounds. Unknown or unsupported geometry retains the native wait. ARM64 runtime behavior, secondary taskbars, other Windows builds, and display languages have not been verified. This mod uses internal tray interfaces; Windows updates can affect compatibility.
+
+Click detection samples current mouse-button state, so very short released clicks can retain the native wait. Windows' invisible cursor margin around the flyout is preserved.
 
 ## Install
 
@@ -42,7 +46,7 @@ Settings changes reload the mod to restore native dimensions first. Reopen the f
 
 ## Troubleshooting
 
-- **The panel remains narrow after reboot:** check that version 0.1.8.8 is enabled and that there is only one active copy. If it persists, report the Windows build and whether reopening the flyout changes the result.
+- **The panel remains narrow after reboot:** check that version 0.2.0 is enabled and that there is only one active copy. If it persists, report the Windows build and whether reopening the flyout changes the result.
 - **Layout or highlight problems:** temporarily disable other mods that alter hidden tray icon geometry and compare the result.
 - **Windows update breaks the mod:** disable it in Windhawk. Restart Explorer if the original panel layout does not return.
 
@@ -50,9 +54,9 @@ When reporting a problem, include the mod version, Windows build, display scalin
 
 ## Source and validation
 
-The repository contains one release source file. Version 0.1.8.8 was tested and confirmed working by the user on 2026-10-17, including the review fixes for unload cleanup and event-driven layout updates. The default row height remains 33 px; technical suffix cleanup is configurable. Diagnostic builds and EXE metadata collection are not included.
+The repository contains one release source file. Release 0.2.0 includes the shared-host label fix and outside-click dismissal changes. Row height remains 33 px by default and suffix cleanup stays configurable.
 
-The source passes the upstream PR validator and full DLL builds for x64 and ARM64 using the installed Windhawk toolchain. Native tests cover width calculations, bounded refreshes, callback lifetime, and subscriptions/restoration on real XAML controls in a separate process. The user confirmed operation inside Explorer; automated Explorer UI testing was not performed. ARM64 runtime behavior has not been verified.
+Review found no actionable code defects. Native tests cover name fallback, suffix cleanup, real XAML timer transitions and restoration, scoped callback lifetime, and the explicit geometry helper ABI with owned wrapper copies. The exact candidate was installed and its loaded DLL and source hashes checked before the user's live verification. The release uses the implementation live-tested as local version 0.1.8.12; only version metadata, README comments, and indentation changed for publication. Executable lines are identical. The final 0.2.0 build was also installed, verified loaded, and checked by the user for opening and closure. The upstream PR validator passed with zero errors/review items; DLL builds passed for x64 and ARM64. Automated Explorer UI testing was not performed.
 
 See [CHANGELOG.md](docs/CHANGELOG.md) for the release history and [NOTICE.md](docs/NOTICE.md) for attribution.
 

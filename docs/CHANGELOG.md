@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.0
+
+- Fix shared-host labels such as `Windhawk mod` and `Windows Explorer` by using tooltip text, then the automation name, while retaining a nonempty fallback. Fixes upstream issue #7811.
+- Shorten the native outside-click dismissal wait while preserving the original native checks, menus, and cursor boundary.
+- Retain native left-click chevron timing using its precise screen rectangle; allow faster right-click chevron and other taskbar dismissal.
+- Restore the saved native timer interval on protected/unknown starts and unloading, preventing later chevron clicks from inheriting the short interval.
+- Confirm the exact installed x64 candidate on Windows 11 26H2 build 26300.9974 on 2026-12-08, including chevron clicks, taskbar clicks, menus, and dragging.
+- Intermediate local versions 0.1.8.9–0.1.8.12 are not separate published releases.
+
 ## 0.1.8.8
 
 - Remove the DLL pin fallback; retain tray-thread cleanup retries without keeping the mod loaded after disabling it.
