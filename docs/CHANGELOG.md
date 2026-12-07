@@ -2,6 +2,11 @@
 
 ## 0.2.0
 
+- Respect swapped primary/secondary mouse buttons when protecting the chevron click.
+- Preserve automation-before-tooltip name priority when the app friendly name is empty.
+- Continue restoring the native layout when timer interval restoration fails, retaining only the interval for retry.
+- Give the 1 ms native dismissal interval a named chrono constant.
+
 - Fix shared-host labels such as `Windhawk mod` and `Windows Explorer` by using tooltip text, then the automation name, while retaining a nonempty fallback. Fixes upstream issue #7811.
 - Shorten the native outside-click dismissal wait while preserving the original native checks, menus, and cursor boundary.
 - Retain native left-click chevron timing using its precise screen rectangle; allow faster right-click chevron and other taskbar dismissal.
